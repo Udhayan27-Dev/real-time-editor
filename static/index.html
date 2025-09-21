@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+      <meta charset="utf-8" />
+      <title>Collaborative Editor Using WebSocket</title>
+</head>
+
+<body>
+      <h1>Collaborative Editor</h1>
+      <textarea id="editor" rows="10" cols="40"></textarea>
+
+      <script>
+            const ws = new WebSocket("ws://127.0.0.1:3030/ws");
+            const editor = document.getElementById("editor");
+
+            ws.onmessage = (event) => {
+                  const edit = JSON.parse(event.data);
+                  editor.value = edit.content;
+                  editor.selectionStart = editor.selectionEnd = edit.cursor_position;
+            };
+
+         
+            editor.addEventListener("input", () => {
+                  const edit = {
+                        content: editor.value,
+                        cursor_position: editor.selectionStart
+                  };
+                  ws.send(JSON.stringify(edit));
+            });
+      </script>
+</body>
+
+</html>

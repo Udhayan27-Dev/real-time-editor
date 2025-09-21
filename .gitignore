@@ -1,0 +1,9 @@
+# Ignore Rust build artifacts
+/target/
+
+# Ignore Cargo log files
+**/*.log
+
+# Ignore OS generated files
+.DS_Store
+Thumbs.db
